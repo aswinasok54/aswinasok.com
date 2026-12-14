@@ -3,7 +3,7 @@
 Single-page site: plain HTML, CSS and JS with no build step.
 
 ## Before going live
-1. **Booking link:** `BOOKING_URL` in `index.html` is set to `https://calendly.com/aswinasok54`. In Calendly, create a 30-minute event called "Free growth strategy call" and point `BOOKING_URL` at that event's link (for example `https://calendly.com/aswinasok54/strategy-call`). Visitors then go straight to the call instead of choosing between event types. Add a question for "Website" and "Your growth question" to the event.
+1. **Booking link:** `BOOKING_URL` in `index.html` is set to `https://calendly.com/asokaswin/free-growth-strategy-call`. In Calendly, create a 30-minute event called "Free growth strategy call" and point `BOOKING_URL` at that event's link (for example `https://calendly.com/asokaswin/free-growth-strategy-call/strategy-call`). Visitors then go straight to the call instead of choosing between event types. Add a question for "Website" and "Your growth question" to the event.
 2. **Profiles:** LinkedIn, Medium and GitHub links live in the booking section, the footer and the JSON-LD `sameAs`.
 3. **Lead magnet:** the "A lead magnet, running live" section links to the free Gumroad list and opens it as an on-page overlay via `gumroad.js`.
 
