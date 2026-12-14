@@ -256,6 +256,18 @@ section.block{padding:112px 0 0}
 .magnet-title{font-size:1.15rem;font-weight:700;margin:0 0 8px;line-height:1.4}
 .magnet-term .btn{margin-top:8px}
 
+/* consent bar */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--panel);border-top:1px solid var(--mark)}
+.consent[hidden]{display:none}
+.consent-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.consent p{margin:0;font-size:.88rem}
+.consent .ps{color:var(--mark)}
+.consent-actions{display:flex;gap:8px;flex:none}
+.consent .btn{padding:.45em .9em;font-size:.85rem}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em;cursor:pointer}
+.linkish:hover{color:var(--fg)}
+@media (max-width:600px){.consent-inner{flex-direction:column;align-items:flex-start;gap:12px}}
+
 /* footer */
 footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;color:var(--dim)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
@@ -526,14 +538,57 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;col
       </nav>
     </div>
     <p class="built">// This page practises what it offers: structured data, an <a href="/llms.txt">llms.txt</a> file and AI crawlers welcome in <a href="/robots.txt">robots.txt</a>, so assistants can read and cite it. Hand-written HTML, no framework.</p>
-    <p class="exit"><span>$</span> exit 0</p>
+    <p class="exit"><span>$</span> exit 0 · <button type="button" class="linkish" id="cookie-settings">cookie settings</button></p>
   </div>
 </footer>
+
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Analytics cookies" hidden>
+  <div class="wrap consent-inner">
+    <p><span class="ps">$</span> allow analytics cookies? <span class="dim">They help me see which pages work. Google Analytics, nothing loads until you say yes.</span></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-primary" id="consent-yes">y</button>
+      <button type="button" class="btn" id="consent-no">n</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ---------- settings: edit these ---------- */
 const BOOKING_URL = "https://calendly.com/aswinasok54"; // your Calendly page or a specific event link
+const GA_ID = "G-0DV746KS43";                            // Google Analytics 4 measurement ID
 /* ------------------------------------------ */
+
+/* Google Analytics, loaded only after the visitor says yes (GDPR) */
+(function(){
+  const KEY = "aa_analytics_consent";
+  const bar = document.getElementById("consent");
+  const read = () => { try { return localStorage.getItem(KEY); } catch(e) { return null; } };
+  const save = v => { try { localStorage.setItem(KEY, v); } catch(e) {} };
+  const loadGA = () => {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    gtag("js", new Date());
+    gtag("config", GA_ID);
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+  };
+  const clearGA = () => {
+    document.cookie.split(";").map(c => c.split("=")[0].trim()).filter(n => n.startsWith("_ga"))
+      .forEach(n => { ["", "." + location.hostname, location.hostname].forEach(d => {
+        document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+      }); });
+  };
+  const choice = read();
+  if (choice === "y") loadGA(); else if (choice !== "n") bar.hidden = false;
+  document.getElementById("consent-yes").addEventListener("click", () => { save("y"); bar.hidden = true; loadGA(); });
+  document.getElementById("consent-no").addEventListener("click", () => {
+    const had = read() === "y"; save("n"); bar.hidden = true; clearGA(); if (had) location.reload();
+  });
+  document.getElementById("cookie-settings").addEventListener("click", () => { bar.hidden = false; document.getElementById("consent-yes").focus(); });
+})();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -658,6 +713,7 @@ window.addEventListener("message", (e)=>{
     const r = document.getElementById("result");
     r.hidden = false; r.focus();
     if (window.plausible) plausible("Visibility check completed", {props:{score:yes}});
+    if (window.gtag) gtag("event", "visibility_check_completed", {score: yes});
   });
 })();
 
