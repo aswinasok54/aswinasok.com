@@ -31,7 +31,7 @@
       "address": { "@type": "PostalAddress", "addressLocality": "Marburg", "addressCountry": "DE" },
       "knowsAbout": ["Generative engine optimisation", "AI search visibility", "SEO", "Content marketing", "B2B SaaS growth", "Claude Code", "AI content workflows"],
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Philipps-Universität Marburg" },
-      "sameAs": ["https://www.linkedin.com/in/REPLACE-ME", "https://medium.com/@REPLACE-ME"]
+      "sameAs": ["https://www.linkedin.com/in/aswinasok54/", "https://medium.com/@aswinasok", "https://github.com/aswinasok54"]
     },
     {
       "@type": "ProfessionalService",
@@ -242,6 +242,20 @@ section.block{padding:112px 0 0}
 .cal-fallback{padding:40px}
 .cal-fallback h3{font-size:1.2rem;margin-bottom:12px}
 
+/* contact + socials */
+.contact{margin:28px 0 24px;border-top:1px solid var(--line)}
+.contact div{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.contact dt{color:var(--mark)}
+.contact dd{margin:0}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials .btn{padding:.55em .9em;font-size:.85rem}
+
+/* lead magnet */
+.magnet{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.magnet .head{margin:0}
+.magnet-title{font-size:1.15rem;font-weight:700;margin:0 0 8px;line-height:1.4}
+.magnet-term .btn{margin-top:8px}
+
 /* footer */
 footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;color:var(--dim)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
@@ -251,7 +265,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;col
 .exit span{color:var(--mark)}
 
 @media (max-width:960px){
-  .hero,.shift,.offer,.check,.book-grid,.stack{grid-template-columns:1fr}
+  .hero,.shift,.offer,.check,.book-grid,.stack,.magnet{grid-template-columns:1fr}
   .hero{gap:44px;padding-top:44px}
   .results-grid{grid-template-columns:1fr 1fr}
   .results-grid div:nth-child(3){border-left:0;padding-left:0}
@@ -445,6 +459,25 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;col
       </div>
     </section>
 
+    <section class="block" id="free" aria-labelledby="free-title">
+      <div class="magnet">
+        <div class="head">
+          <h2 id="free-title"><span class="hash" aria-hidden="true">##</span>A lead magnet, running live.</h2>
+          <p>This is the same funnel I set up for clients: a useful free offer, a single opt-in, and a list that grows on its own. Grab it and you've just been through it.</p>
+        </div>
+        <div class="term magnet-term">
+          <div class="term-bar"><span>funnel — free-offer</span><span>~/leads</span></div>
+          <div class="term-body">
+            <p class="cmd"><span class="ps">$</span> get micro-saas-ideas --free</p>
+            <p class="magnet-title">100+ micro SaaS ideas for founders and indie hackers</p>
+            <p class="dim">A curated list to spark your next product. Delivered to your inbox.</p>
+            <a class="btn btn-primary" href="https://asokaswin.gumroad.com/l/zjdjc" data-gumroad-overlay-checkout="true" data-cta="leadmagnet" target="_blank" rel="noopener">Get the free list</a>
+            <p class="fine">Free. Gumroad asks for your email to send it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="faq-title">
       <div class="head"><h2 id="faq-title"><span class="hash" aria-hidden="true">##</span>Questions founders ask.</h2></div>
       <div class="faq">
@@ -467,7 +500,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;col
       <div>
         <h2 id="book-title"><span class="hash" aria-hidden="true">$</span>Pick a time that works.</h2>
         <p>Tell me your website and the one growth question on your mind. I'll do the homework before we speak.</p>
-        <p>Rather write? <a href="mailto:aswin@aswinasok.com?subject=Growth%20strategy%20call" data-cta="email">aswin@aswinasok.com</a></p>
+        <dl class="contact">
+          <div><dt>location</dt><dd>Marburg, Germany · Open to relocation</dd></div>
+          <div><dt>email</dt><dd><a href="mailto:aswin@aswinasok.com?subject=Growth%20strategy%20call" data-cta="email">aswin@aswinasok.com</a></dd></div>        </dl>
+        <div class="socials">
+          <a class="btn" href="https://www.linkedin.com/in/aswinasok54/" target="_blank" rel="me noopener" data-cta="linkedin-book">LinkedIn</a>
+          <a class="btn" href="https://medium.com/@aswinasok" target="_blank" rel="me noopener" data-cta="medium-book">Medium</a>
+        </div>
       </div>
       <div class="cal" id="cal">
         <p class="cal-loading">loading calendar…<span><a href="https://calendly.com/aswinasok54" target="_blank" rel="noopener" data-cta="calendar-newtab">Open it in a new tab</a> if it doesn't appear.</span></p>
@@ -479,12 +518,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.84rem;col
 <footer>
   <div class="wrap">
     <div class="foot">
-      <span>© <span id="yr">2026</span> Aswin Asok, Marburg, Germany</span>
-      <nav aria-label="Elsewhere">
-        <a href="https://www.linkedin.com/in/REPLACE-ME" rel="me">linkedin</a>
-        <a href="https://medium.com/@REPLACE-ME" rel="me">medium</a>
-        <a href="/cv.pdf">cv.pdf</a>
-        <a href="https://github.com/aswinasok54/aswinasok.com">source</a>
+      <span>© <span id="yr">2026</span> Aswin Asok · Marburg, Germany · Open to relocation</span>
+      <nav class="socials" aria-label="Elsewhere">
+        <a class="btn" href="https://www.linkedin.com/in/aswinasok54/" target="_blank" rel="me noopener" data-cta="linkedin-footer">LinkedIn</a>
+        <a class="btn" href="https://medium.com/@aswinasok" target="_blank" rel="me noopener" data-cta="medium-footer">Medium</a>
+        <a class="btn" href="https://github.com/aswinasok54/aswinasok.com" target="_blank" rel="noopener" data-cta="source">Source</a>
       </nav>
     </div>
     <p class="built">// This page practises what it offers: structured data, an <a href="/llms.txt">llms.txt</a> file and AI crawlers welcome in <a href="/robots.txt">robots.txt</a>, so assistants can read and cite it. Hand-written HTML, no framework.</p>
@@ -498,6 +536,13 @@ const BOOKING_URL = "https://calendly.com/aswinasok54"; // your Calendly page or
 /* ------------------------------------------ */
 
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Gumroad overlay: the free list opens in a pop-up on this page */
+(function(){
+  const s = document.createElement("script");
+  s.src = "https://gumroad.com/js/gumroad.js"; s.async = true;
+  document.body.appendChild(s);
+})();
 
 /* Calendly inline embed in the page's colours. Loads when the booking section nears the screen. */
 (function(){

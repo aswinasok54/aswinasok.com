@@ -4,8 +4,8 @@ Single-page site: plain HTML, CSS and JS with no build step.
 
 ## Before going live
 1. **Booking link:** `BOOKING_URL` in `index.html` is set to `https://calendly.com/aswinasok54`. In Calendly, create a 30-minute event called "Free growth strategy call" and point `BOOKING_URL` at that event's link (for example `https://calendly.com/aswinasok54/strategy-call`). Visitors then go straight to the call instead of choosing between event types. Add a question for "Website" and "Your growth question" to the event.
-2. **Profiles:** search `index.html` for `REPLACE-ME` and fill in your LinkedIn, Medium and GitHub URLs. They appear in the footer (the "source" link should point to this repo) and in the JSON-LD `sameAs`.
-3. **CV:** `cv.pdf` is a copy of your current CV and includes your phone number. Swap in a version without it if you'd rather not publish the number.
+2. **Profiles:** LinkedIn, Medium and GitHub links live in the booking section, the footer and the JSON-LD `sameAs`.
+3. **Lead magnet:** the "A lead magnet, running live" section links to the free Gumroad list and opens it as an on-page overlay via `gumroad.js`.
 
 ## Deploy on GitHub Pages
 1. Create a public repo (named `aswinasok.com`) and upload every file in this folder.
@@ -23,4 +23,4 @@ Single-page site: plain HTML, CSS and JS with no build step.
 - `index.html`: the page, including the schema.org structured data
 - `llms.txt`: a plain summary for AI assistants
 - `robots.txt`: allows search and AI crawlers
-- `sitemap.xml`, `CNAME`, `cv.pdf`
+- `sitemap.xml`, `CNAME`
